@@ -41,3 +41,34 @@ FixLengthFrameDecoder： 完成对定长的消息的解码
 
 **编解码技术**
 Java序列化仅仅是Java编解码技术的一种，具有种种缺陷，于是衍生出了多种编解码技术和框架，下面介绍如何在Netty
+
+在进行远程服务RPC时，很少直接使用Java序列化进行消息的编解码和传输，原因如下：
+1） 无法跨语言 - Java序列化是Java语言内部的私有协议，其他语言不支持，对于Java序列化后的字节数组，别的语言无法进行反序列化。
+2） 序列化后的码流太大 
+3） 序列化性能太低 - 
+
+业界主流的编解码框架
+1） Google Protobuf - 结构化存储格式，高效的编解码性能，语言无关，支持java C++ python
+2） Facebook Thrift - Thrift可以作为高性能的通信中间件使用，支持数据（对象）序列化和多种类型的RPC服务，适用于静态的数据交换，需要先确定它的数据结构，当数据结构发生变化时，必需重新编辑IDL文件，生成代码和编译，适用于大型数据交换及存储的通用工具。
+Thrift由以下5部分组成-
+1： 语言系统以及IDL编译器
+2： TProtocol RPC的协议层，可以选择多种不同的对象序列化方式 如 Json和Binary
+3： TTransport RPC的传输层，可以选择不同的传输层实现，如 socket， NIO， MemoryBuffer
+4： TProcessor 作为协议层和用户提供的服务实现的纽带，负责调用服务实现的接口
+5： TServer 聚合TProtocol，TTransport， TProcessor等对象
+
+Thrift支持3种比较典型的编解码方式
+1： 通用的二进制编解码
+2： 压缩二进制编解码
+3： 优化的可选字段压缩编解码
+
+3）JBoss Marshalling
+Java对象的序列化API包，修正了JDK自带的序列化包的很多问题，又保持跟java.io.serializable接口的兼容，
+1：可插拔的类解析器
+2：可插拔的对象替换技术
+3：可插拔的预定义类缓存表
+4：无需实现seriliazable接口，即可实现java序列化
+5：通过缓存技术提升对象的序列化性能
+
+
+**Java序列化**
