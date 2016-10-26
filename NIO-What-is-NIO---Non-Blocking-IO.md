@@ -85,3 +85,16 @@ WebSocket 特点
 5. 通过 “ping/pong” 帧保持链路激活
 6. 服务器可以主动传递消息给客户端，不需要客户端轮训
 
+**UDP协议**
+UDP不对数据包分组，组装，校验和排序，因此是不可靠的。
+
+UDP数据报格式有首部和数据两个部分
+首部包含8个字节，分别为
+1） 源端口 2字节
+2） 目的端口 2字节
+3） 长度 2字节 UDP用户数据报的总长度
+4） 校验和 2字节 
+NioDatagramChannel, DatagramPacket, ChannelOption.SO_BROADCAST, 
+
+**文件传输**
+通过NIO提供的FileChannel可以方便的以管道方式对文件进行各种I/O操作。
