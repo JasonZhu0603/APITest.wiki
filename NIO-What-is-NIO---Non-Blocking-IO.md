@@ -98,3 +98,8 @@ NioDatagramChannel, DatagramPacket, ChannelOption.SO_BROADCAST,
 
 **文件传输**
 通过NIO提供的FileChannel可以方便的以管道方式对文件进行各种I/O操作。
+
+AsynchronousFileChannel 支持异步非阻塞文件操作。
+在实际项目中，文件传输通常采用FTP 或者 HTTP附件的方式. 事实上，通过TCP Socket+File 的方式进行文件传输
+
+**私有协议栈**
