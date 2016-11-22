@@ -7,3 +7,10 @@ Lambda表达式的另一个重要用法，是和Stream一起使用。Stream is a
 
 List<String> list = Arrays.asList("1one", "two", "three", "4four");
 list.stream().filter( str -> )....;
+
+创建Lambda表达式的5种不同形式
+1: Runnable r1=()-> sth;
+2: Runnable r2= () -> {sth; sth;};
+3: ActionListener oneArgument = event -> sth;
+4: BinaryOperator<Long> add = (x,y) -> x+y;
+5: BinaryOperator<Long> add= (Long x, Long y) -> x+y;
