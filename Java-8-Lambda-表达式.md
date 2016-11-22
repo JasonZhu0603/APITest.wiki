@@ -14,3 +14,19 @@ list.stream().filter( str -> )....;
 3: ActionListener oneArgument = event -> sth;
 4: BinaryOperator<Long> add = (x,y) -> x+y;
 5: BinaryOperator<Long> add= (Long x, Long y) -> x+y;
+
+3: 集合中流的使用，list.stream()
+其中针对流 包含两个概念 
+1 惰性求值 - 如果返回的是stream 那么是惰性求值
+2 及早求值 - 如果返回是另一个值或为空， 那么就是及早求值
+
+流常用api - 
+collect 由流生成一个列表， 是一个及早求值操作
+map 通过一个函数将一种类型转换为另一种类型，map操作就可以使用该函数，将一个流转换为一个新的流
+filter 遍历数据并检查其中的元素时
+flatMap 可用stream替换值，然后将多个Stream 连接成一个stream
+Stream.of(asList(1,2),asList(3,4)).flatMap(num -> num.stream()).collect(Collectors.toList());
+reduce 可以从一组值中生成一个值
+List<Integer> list=Stream.of(asList(1,2),asList(3,4)).flatMap(num -> num.stream()).collect(Collectors.toList());
+		int min=list.stream().reduce(0, (acc,ele)-> acc+ele);
+
