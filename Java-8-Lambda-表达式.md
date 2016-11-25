@@ -30,3 +30,11 @@ reduce 可以从一组值中生成一个值
 List<Integer> list=Stream.of(asList(1,2),asList(3,4)).flatMap(num -> num.stream()).collect(Collectors.toList());
 		int min=list.stream().reduce(0, (acc,ele)-> acc+ele);
 
+
+接口默认方法实现:
+public interface test
+{
+public default void hi() { System.out.println("hi");};
+}
+当实现类不覆盖该默认方法，则使用该接口的默认方法。
+
