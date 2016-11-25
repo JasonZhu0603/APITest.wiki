@@ -38,3 +38,17 @@ public default void hi() { System.out.println("hi");};
 }
 当实现类不覆盖该默认方法，则使用该接口的默认方法。
 
+Optional 对象 java.util.Optional
+Optional 是为核心类库新设计的一个数据类型，用来替换null值， 使用Optional 有两个目的：
+1）鼓励适时检查变量是否为空
+2）将可能为空的值文档化
+Optional<String> a=Optional.of("a");
+a.get();
+Optional opt=Optional.empty();
+Optional empty=Optional.ofNullable(null);
+opt.isPresent();
+如果空获取其它值
+empty.OrElse("b");
+empty.OrElseGet(()->"c");
+
+
