@@ -51,4 +51,15 @@ opt.isPresent();
 empty.OrElse("b");
 empty.OrElseGet(()->"c");
 
+转换成值:
+collect(Collectors.averagingInt( lambda ));
+
+数据分块：
+partitioningBy(Stream)
+
+数据分组：
+根据任意值对分组
+.collect(groupingBy(Predicate));
+
+Collectors.joining(",","[","]"); //1:分隔符，2:左边界 3:右边界
 
