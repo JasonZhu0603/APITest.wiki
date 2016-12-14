@@ -65,3 +65,11 @@ Collectors.joining(",","[","]"); //1:分隔符，2:左边界 3:右边界
 
 **数据并行化**
 调用流Steam对象的parellel方法就能让其具有并行操作的能力，如果想从一个集合类创建一个集合流，parallelStream就能立即获得一个拥有并行能力的流。
+
+
+**Lambda 化应用要点**
+1：进进出出，摇摇晃晃
+log.debug(()->"debug info.");
+
+2: 使用继承，覆盖其中一个方法
+ThreadLocal<String> thisStr=ThreadLocal.withInitial(() -> "Jason");
